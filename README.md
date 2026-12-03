@@ -26,18 +26,26 @@ https://github.com/bluediu/calendar-app-backend
 **Dev** (hot-reload):
 
 ```bash
-docker compose --profile dev up --build --watch
+docker compose -f docker-compose.yml --profile <dev:prod> up --build --watch
 ```
 
 **Production:**
 
-```bash
-docker compose --profile prod up --build -d
+````bash
+docker compose -f docker-compose.prod.yml up --build -d
 ```
 
-**No compose:**
+**Images:**
 
 ```bash
-docker build --target prod -t calendar-backend:prod .
-docker run -d --env-file .env -p 8080:8080 calendar-backend:prod
-```
+docker build --target <dev:prod> -t calendar-backend:<tag> .
+docker run -d --env-file .env -p 8080:8080 calendar-backend:<tag>
+````
+
+### Contributions
+
+Contributions are welcome! Please fork the repository and submit a pull request for any enhancements or bug fixes.
+
+### License
+
+This project is licensed under the MIT License.
